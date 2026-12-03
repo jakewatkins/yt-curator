@@ -1,0 +1,14 @@
+# Copy to config.toml and adjust paths for the deployment.
+playlists_file   = "/Applications/GatherOfClouds.app/Contents/Resources/playlists.json"
+log_file         = "~/Library/Logs/yt-curator/yt-curator.log"
+state_file       = "~/.local/state/yt-curator/state.json"
+removed_log_file = "~/.local/state/yt-curator/removed.jsonl"
+env_file         = "~/.env"
+key_vault_url    = "https://kvgpsecrets.vault.azure.net/"
+region           = "US"
+max_changes_per_run = 100
+
+[token]
+store       = "keyvault"   # or "file"
+secret_name = "youtube-token-jake-watkins-gmail-com"
+file_path   = "~/.local/state/yt-curator/youtube.token.json"   # used when store = "file"
