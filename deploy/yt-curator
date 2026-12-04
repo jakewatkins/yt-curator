@@ -1,0 +1,6 @@
+#!/bin/bash
+# yt-curator launcher. With no arguments it runs the daily curation.
+# Otherwise arguments go to the CLI, e.g. `yt-curator run --dry-run` or `yt-curator auth`.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+[ $# -eq 0 ] && set -- run
+exec "$DIR/venv/bin/yt-curator" --config "$DIR/config.toml" "$@"

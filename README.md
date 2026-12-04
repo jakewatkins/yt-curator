@@ -36,9 +36,22 @@ All paths are set in `config.toml`:
 - `state_file`: the last successful run per playlist, used to decide what counts as "new"
 - `removed_log_file`: one JSON line per removed video (title, channel, video ID, reason), so you can find a video again
 
+## Deploying
+
+```sh
+./deploy.sh
+```
+
+This runs the tests, then builds `~/apps/yt-curator`:
+
+- `yt-curator`: the launcher. With no arguments it does the daily run; otherwise arguments go to the CLI, e.g. `~/apps/yt-curator/yt-curator run --dry-run`.
+- `config.toml`: copied from [deploy/config.toml](deploy/config.toml) on every deploy, so edit it here.
+- `venv/`: rebuilt on each deploy, on a uv-managed Python 3.12.
+- `logs/`, `state/`: never touched by a redeploy.
+
 ## Digital Valet
 
-Run `uv run --project <repo> yt-curator --config <config> run` once a day and act on the exit code. Use an absolute config path, since the default is `./config.toml`.
+Digital Valet's `valet.ps1` runs `~/apps/yt-curator/yt-curator` right after okf-indexer, on weekdays at 05:00. A nonzero exit code is logged as a warning in the valet log. Weekend gaps are fine: anything added since a playlist's last successful run counts as new.
 
 ## Tests
 
