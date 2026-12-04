@@ -29,8 +29,10 @@ def _setup_logging(log_file: Path | None) -> None:
         fh = logging.handlers.TimedRotatingFileHandler(log_file, when="midnight", backupCount=14)
         fh.setFormatter(fmt)
         root.addHandler(fh)
-    # Keep third-party noise out of the run log.
-    for noisy in ("azure", "googleapiclient", "urllib3"):
+    # Keep third-party noise out of the run log. google_auth_oauthlib logs the
+    # consent URL and the OAuth callback (with its auth code); it also prints the
+    # URL to the terminal, so nothing is lost by silencing it.
+    for noisy in ("azure", "googleapiclient", "urllib3", "google_auth_oauthlib"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
 
 
